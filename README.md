@@ -55,10 +55,10 @@ These can also be changed in-game with `/tpspawn cooldown` and `/tpspawn sound`.
 ## Building
 
 ```sh
-mvn package
+./gradlew build
 ```
 
-The jar is written to `target/`.
+The jar is written to `build/libs/`.
 
 ## License
 
