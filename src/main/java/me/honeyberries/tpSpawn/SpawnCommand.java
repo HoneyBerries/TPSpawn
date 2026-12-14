@@ -94,16 +94,17 @@ public class SpawnCommand implements CommandExecutor, TabExecutor {
             return true;
         }
 
-        player.teleportAsync(world.getSpawnLocation());
+        // Play the sound once the teleport has finished, at the player's new location (on their own region thread)
+        player.teleportAsync(world.getSpawnLocation()).thenAccept(success -> {
+            if (success && settings.isTeleportSound()) {
+                player.getScheduler().run(plugin, task ->
+                        player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f), null);
+            }
+        });
         player.sendMessage(Component.text("You went to the world's spawn!", NamedTextColor.GOLD)
                 .clickEvent(ClickEvent.suggestCommand("spawn")));
 
         plugin.getLogger().info(player.getName() + " went to the world spawn!");
-
-        // Play teleport sound if enabled
-        if (settings.isTeleportSound()) {
-            player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 1f, 1f);
-        }
 
         // Update cooldown
         cooldowns.put(playerUUID, currentTime);
