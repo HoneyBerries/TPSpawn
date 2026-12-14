@@ -4,11 +4,11 @@ A lightweight plugin that adds a `/spawn` command with a configurable cooldown a
 
 ## Features
 
-- **`/spawn`** teleports players to the world spawn instantly.
+- **`/spawn`** teleports players to the main overworld's spawn point instantly, whichever world they are in.
 - **Cooldown** to prevent spam, with a permission to bypass it.
 - **Teleport sound** (enderman warp), off by default.
 - **In-game configuration** with `/tpspawn`, with no restart needed.
-- **Folia support** using region-aware schedulers.
+- **Folia support**: teleports use Paper's async teleport.
 
 ## Installation
 
@@ -20,10 +20,13 @@ A lightweight plugin that adds a `/spawn` command with a configurable cooldown a
 
 | Command | Description | Permission |
 |---|---|---|
-| `/spawn` | Teleport to the world spawn | `tpspawn.command.spawn` |
+| `/spawn` | Teleport to the overworld spawn (players only) | `tpspawn.command.spawn` |
+| `/spawn help` | Show `/spawn` help | `tpspawn.command.spawn` |
 | `/tpspawn reload` | Reload the config | `tpspawn.command.edit` |
-| `/tpspawn cooldown <seconds>` | Set the `/spawn` cooldown | `tpspawn.command.edit` |
-| `/tpspawn sound <true/false>` | Toggle the teleport sound | `tpspawn.command.edit` |
+| `/tpspawn cooldown` | Show the current cooldown | `tpspawn.command.edit` |
+| `/tpspawn cooldown <seconds>` | Set the `/spawn` cooldown (decimals allowed) | `tpspawn.command.edit` |
+| `/tpspawn sound` | Show whether the teleport sound is on | `tpspawn.command.edit` |
+| `/tpspawn sound <true/false>` | Turn the teleport sound on or off | `tpspawn.command.edit` |
 | `/tpspawn help` | List commands | `tpspawn.command.edit` |
 
 ## Permissions
@@ -44,7 +47,13 @@ cooldown: 0
 teleport-sound: false
 ```
 
-These can also be changed in-game with `/tpspawn cooldown` and `/tpspawn sound`.
+These can also be changed in-game with `/tpspawn cooldown` and `/tpspawn sound`, which save to the file straight away.
+
+Notes:
+
+- The destination is the spawn point of the first overworld-type world the server has loaded (normally `world`). Players in the Nether or End are sent there too.
+- The cooldown starts after a successful teleport and is kept in memory, so it resets when the server restarts. Players with `tpspawn.cooldown.bypass` are never held up by it.
+- A negative `cooldown` in the file is treated as its positive value.
 
 ## Compatibility
 
